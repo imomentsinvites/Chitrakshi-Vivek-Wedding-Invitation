@@ -65,16 +65,67 @@ button.scratch-bottom-note:hover{filter:brightness(1.2);transform:translateY(-1p
 .intro-flourish{font:32px Georgia;color:#bd8b55;margin-bottom:16px}
 .festivities-intro p{font:italic 19px 'Cormorant Garamond',serif;color:#8e6a61;max-width:520px;margin:0 auto}
 .event-story{position:relative;background:#f8e8e1}
-.event-scene{position:relative;min-height:100svh;padding:110px 22px;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:#f8e8df}
-.event-background{transition:transform 9s ease,opacity 1.2s ease;transform:scale(1.015)}
-.event-background-kirtan{background-image:url('/images/scenes/scratch-garden.jpg')}
-.event-background-sagan{background-image:url('/images/scenes/sangeet-courtyard.jpg')}
-.event-background-bhatt{background-image:url('/images/scenes/mehendi-garden.jpg')}
-.event-background-cocktail{background-image:url('/images/scenes/sangeet-courtyard.jpg')}
-.event-background-haldi{background-image:url('/images/scenes/haldi-courtyard.jpg')}
-.event-background-mehndi{background-image:url('/images/scenes/mehendi-garden.jpg')}
-.event-background-lagan{background-image:url('/images/scenes/wedding-mandap.jpg')}
-.event-background-samaroh{background-image:url('/images/scenes/wedding-mandap.jpg')}
+/* Event image backgrounds — soft cinematic blending */
+.event-scene {
+  position: relative;
+  min-height: 100svh;
+  padding: 110px 22px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f8e8df;
+}
+
+.event-image-blend {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f8e8df;
+}
+
+.event-poster-image {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.92;
+  filter: saturate(0.82) brightness(1.04);
+  transform: scale(1.015);
+  transition:
+    transform 9s ease,
+    opacity 1.2s ease,
+    filter 1.2s ease;
+}
+
+.event-scene.is-active .event-poster-image {
+  transform: scale(1.055);
+  opacity: 1;
+  filter: saturate(0.9) brightness(1.02);
+}
+
+/* Warm veil to blend the artwork with the page */
+.event-image-blend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #f8e8e1 0%,
+      rgba(248, 232, 225, 0.42) 12%,
+      rgba(248, 232, 225, 0.04)  thirty-percent,
+      rgba(248, 232, 225, 0.04) 70%,
+      rgba(248, 232, 225, 0.42) 88%,
+      #f8e8e1 100%
+    );
+  pointer-events: none;
+}
 .event-scene.is-active .event-background{transform:scale(1.055)}
 .event-image-wash{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(255,246,236,.1),rgba(255,243,232,.04) 30%,rgba(255,241,228,.14) 72%,rgba(249,232,221,.3))}
 .event-scene:before,.event-scene:after{content:"";position:absolute;left:0;right:0;height:clamp(90px,14vh,190px);z-index:1;pointer-events:none}
