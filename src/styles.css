@@ -109,24 +109,21 @@ button.scratch-bottom-note:hover{filter:brightness(1.2);transform:translateY(-1p
   filter: saturate(0.9) brightness(1.02);
 }
 
-/* Warm veil to blend the artwork with the page */
 .event-image-blend::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      #f8e8e1 0%,
-      rgba(248, 232, 225, 0.42) 12%,
-      rgba(248, 232, 225, 0.04)  thirty-percent,
-      rgba(248, 232, 225, 0.04) 70%,
-      rgba(248, 232, 225, 0.42) 88%,
-      #f8e8e1 100%
-    );
+  background: linear-gradient(
+    180deg,
+    #f8e8e1 0%,
+    rgba(248, 232, 225, 0.42) 12%,
+    rgba(248, 232, 225, 0.04) 30%,
+    rgba(248, 232, 225, 0.04) 70%,
+    rgba(248, 232, 225, 0.42) 88%,
+    #f8e8e1 100%
+  );
   pointer-events: none;
 }
-.event-scene.is-active .event-background{transform:scale(1.055)}
 .event-image-wash{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(255,246,236,.1),rgba(255,243,232,.04) 30%,rgba(255,241,228,.14) 72%,rgba(249,232,221,.3))}
 .event-scene:before,.event-scene:after{content:"";position:absolute;left:0;right:0;height:clamp(90px,14vh,190px);z-index:1;pointer-events:none}
 .event-scene:before{top:0;background:linear-gradient(180deg,#f8e8e1 0%,rgba(248,232,225,.72) 24%,rgba(248,232,225,0) 100%)}
