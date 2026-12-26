@@ -25,13 +25,16 @@ export default function EventSection({ event }: { event: WeddingEvent }) {
     video.defaultMuted = true;
     video.playsInline = true;
 
+    if (!("IntersectionObserver" in window)) {
+      video.play().catch(() => {});
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            video.play().catch(() => {
-              // Retry when the event becomes visible again.
-            });
+            video.play().catch(() => {});
           } else {
             video.pause();
           }
@@ -60,12 +63,10 @@ export default function EventSection({ event }: { event: WeddingEvent }) {
             className="event-poster-image"
             src={`${import.meta.env.BASE_URL}images/scenes/${imageName}.mp4`}
             poster={`${import.meta.env.BASE_URL}images/scenes/${imageName}.jpg`}
-            autoPlay
             muted
-            defaultMuted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             disablePictureInPicture
             aria-label={`${event.title} event invitation`}
           />
